@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff5b91">
+  <meta name="description" content="Una sorpresa muy especial para los 16 años de Valentina.">
+  <title>¡Felices 16, Valentina! 🍓</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Pacifico&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink:#ff5b91; --hot:#ec3475; --pale:#fff0f5; --cream:#fffaf7;
+      --berry:#b91e50; --ink:#54243a; --muted:#916779; --white:#fff;
+      --shadow:0 18px 55px rgba(193,48,102,.13);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+    button{font:inherit;cursor:pointer}
+    a{color:inherit}
+    .topbar{position:fixed;z-index:20;top:0;left:0;right:0;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;background:rgba(255,250,247,.83);backdrop-filter:blur(14px);border-bottom:1px solid #ffe0ea}
+    .brand{font-family:Pacifico,cursive;color:var(--hot);font-size:20px}
+    .topbar a{text-decoration:none;font-weight:800;font-size:13px;color:var(--berry)}
+    .hero{min-height:100vh;padding:110px 20px 70px;display:grid;place-items:center;text-align:center;position:relative;isolation:isolate;background:radial-gradient(circle at 15% 20%,#ffe0eb 0 9%,transparent 10%),radial-gradient(circle at 90% 30%,#ffe7ef 0 10%,transparent 11%),linear-gradient(145deg,#fff8fb,#fff0f5 55%,#fffaf7)}
+    .hero-inner{max-width:850px;position:relative;z-index:2}
+    .eyebrow{display:inline-block;padding:9px 16px;border:1px solid #ffc2d6;border-radius:999px;background:#ffffffb8;color:var(--berry);font-weight:800;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+    h1{font-family:"Playfair Display",serif;font-size:clamp(44px,8vw,88px);line-height:1.02;margin:20px 0 12px;color:#c92764}
+    h1 span{display:block;color:#f36b9a}
+    .subtitle{font-size:clamp(16px,2.3vw,20px);color:var(--muted);max-width:600px;margin:0 auto 24px;line-height:1.7}
+    .hero-photo{width:min(290px,72vw);margin:28px auto 20px;padding:10px 10px 16px;background:#fff;border-radius:24px;box-shadow:0 18px 45px #d93d7730;transform:rotate(-2deg);border:1px solid #ffe0eb}
+    .hero-photo img{width:100%;display:block;border-radius:16px}
+    .hero-photo p{font-family:Pacifico,cursive;color:#d63378;font-size:17px;margin:13px 3px 0}
+    .hero-photo small{display:block;color:#a76a81;margin-top:5px}
+    .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .btn{border:0;border-radius:999px;padding:14px 22px;font-weight:800;box-shadow:0 8px 20px #d93d7725;transition:.2s}
+    .btn:hover{transform:translateY(-3px)}
+    .primary{background:linear-gradient(135deg,#ff6d9e,#e93275);color:white}
+    .secondary{background:white;color:var(--berry);border:1px solid #ffc4d7}
+    .scroll-note{margin-top:28px;color:#bd7892;font-size:12px}
+    .section{padding:82px 20px;position:relative}
+    .section:nth-of-type(even){background:#fff5f8}
+    .wrap{max-width:1050px;margin:auto}
+    .section-kicker{text-align:center;color:#e34b83;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}
+    h2{font:700 clamp(30px,5vw,48px)/1.12 "Playfair Display",serif;text-align:center;color:#b92761;margin:10px 0 12px}
+    .lead{text-align:center;color:var(--muted);max-width:650px;line-height:1.7;margin:0 auto 34px}
+    .memory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:center}
+    .memory-card{padding:26px;border-radius:26px;background:white;box-shadow:var(--shadow);line-height:1.8}
+    .memory-card h3{font-family:"Playfair Display",serif;color:#c52b68;font-size:25px;margin:0 0 10px}
+    .memory-card p{margin:0;color:#81596c}
+    .quote{font-family:Pacifico,cursive;font-size:22px;color:#e34b83;margin-top:18px}
+    .photo-note{background:linear-gradient(145deg,#fff,#fff0f5);border:1px solid #ffdae6}
+    .music-panel{background:linear-gradient(140deg,#8f194b,#d93676);color:#fff;border-radius:30px;padding:28px;box-shadow:0 20px 45px #a51d5330}
+    .music-panel h3{font:700 28px "Playfair Display",serif;margin:0 0 8px}
+    .music-panel p{color:#ffe4ed;line-height:1.6}
+    .track-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+    .track{background:#ffffff1c;border:1px solid #ffffff40;color:white;border-radius:16px;padding:14px;text-align:left;font-weight:800}
+    .track small{display:block;color:#ffd7e5;font-weight:500;margin-top:4px}
+    .track.active{background:white;color:#a51d53}
+    .track.active small{color:#b45c7d}
+    .player{width:100%;aspect-ratio:16/9;border:0;border-radius:18px;background:#240b18}
+    .music-tip{font-size:12px!important;margin-bottom:0}
+    .game-shell{background:white;border-radius:30px;padding:clamp(18px,4vw,32px);box-shadow:var(--shadow);border:1px solid #ffe0eb}
+    .game-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:15px}
+    .score{background:#fff0f5;color:#b92761;padding:11px 16px;border-radius:999px;font-weight:800}
+    .game-instructions{background:#fff8fb;border-left:4px solid #ff6d9e;padding:14px 16px;border-radius:12px;color:#80566a;line-height:1.6;margin:12px 0 18px}
+    .game-board{position:relative;min-height:310px;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 20% 20%,#e7f8d9,transparent 28%),radial-gradient(circle at 80% 75%,#d9f1cb,transparent 30%),linear-gradient(145deg,#f2ffeb,#dff3d3);border:2px dashed #b9d9a7}
+    .game-board:before{content:"🍃  🍀       🌼       🍀     🍃";position:absolute;inset:14px 10px auto;text-align:center;opacity:.45;font-size:23px;letter-spacing:12px;pointer-events:none}
+    .berry-target{position:absolute;border:0;background:transparent;font-size:clamp(30px,6vw,43px);filter:drop-shadow(0 4px 2px #6b9a4a55);transition:transform .15s;animation:pop .8s ease-in-out infinite alternate}
+    .berry-target:hover{transform:scale(1.3) rotate(-10deg)}
+    @keyframes pop{to{translate:0 -7px}}
+    .game-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+    .game-message{font-weight:700;color:#b92761;min-height:25px;margin-top:12px}
+    .letter{max-width:760px;margin:auto;background:white;padding:clamp(25px,5vw,48px);border-radius:28px;box-shadow:var(--shadow);border:1px solid #ffe0eb;line-height:1.9;color:#765064;position:relative}
+    .letter h3{font:700 30px "Playfair Display",serif;color:#c52b68;margin-top:0}
+    .letter-sign{font-family:Pacifico,cursive;color:#e34b83;font-size:22px;text-align:right;margin-top:20px}
+    .finale{text-align:center;background:linear-gradient(145deg,#fff0f5,#ffe1ec)}
+    .finale-big{font:clamp(36px,7vw,66px) Pacifico,cursive;color:#d52e70;margin:15px 0}
+    footer{text-align:center;padding:30px 15px;background:#8f194b;color:#ffe7ef;font-size:13px}
+    .float-layer{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
+    .float-berry{position:absolute;pointer-events:auto;border:0;background:transparent;padding:0;cursor:pointer;filter:drop-shadow(0 3px 3px #9f174633);animation:drift var(--dur,8s) ease-in-out infinite alternate;transition:transform .2s,opacity .2s;font-size:var(--size,25px)}
+    .float-berry:hover{transform:scale(1.35) rotate(15deg)}
+    .float-berry.eaten{opacity:0;transform:scale(1.8) rotate(35deg)}
+    @keyframes drift{from{translate:0 -9px;rotate:-12deg}to{translate:0 12px;rotate:12deg}}
+    .toast{position:fixed;z-index:40;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#9d1b51;color:white;padding:12px 18px;border-radius:999px;font-weight:800;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 10px 30px #8e194b40}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .confetti{position:fixed;z-index:50;pointer-events:none;font-size:22px;animation:fall 2.2s linear forwards}
+    @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+    @media(max-width:700px){.memory-grid{grid-template-columns:1fr}.track-list{grid-template-columns:1fr}.section{padding:65px 16px}.game-board{min-height:350px}.topbar{padding:10px 16px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="float-layer" id="floatLayer" aria-label="Fresitas decorativas"></div>
+  <header class="topbar">
+    <div class="brand">Valentina 🍓</div>
+    <a href="#sorpresa">Tu sorpresa ↓</a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-inner">
+        <div class="eyebrow">Un día especial · 2 de diciembre</div>
+        <h1>¡Felices 16,<span>Valentina!</span></h1>
+        <p class="subtitle">Hoy el mundo tiene un poquito más de brillo, más alegría… ¡y muchísimas fresas! Esta página está hecha especialmente para ti. 💗</p>
+        <div class="hero-photo">
+          <img src="valentina.jpg" alt="Valentina celebrando con su gorrito de cumpleaños">
+          <p>Desde pequeñita brillando con luz propia ✨</p>
+          <small>Un recuerdo para guardar siempre</small>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="#sorpresa">Descubrir mi sorpresa 💌</a>
+          <button class="btn secondary" onclick="celebrate()">¡Lluvia de fresas! 🍓</button>
+        </div>
+        <div class="scroll-note">Desliza hacia abajo… hay más sorpresas esperándote ♡</div>
+      </div>
+    </section>
+
+    <section class="section" id="sorpresa">
+      <div class="wrap">
+        <div class="section-kicker">Un recuerdo muy especial</div>
+        <h2>La pequeña gran estrella ⭐</h2>
+        <p class="lead">Los años pasan, pero esa chispa que te hace única sigue brillando.</p>
+        <div class="memory-grid">
+          <div class="memory-card photo-note">
+            <h3>¡Mira cuánto has crecido!</h3>
+            <p>De aquella pequeña con su gorrito de cumpleaños a una chica que empieza una etapa increíble. Que nunca te falten motivos para sonreír, sueños enormes y personas que te quieran bonito.</p>
+            <div class="quote">Sigue brillando, Vale. 💗</div>
+          </div>
+          <div class="memory-card">
+            <h3>16 vueltas al sol ☀️</h3>
+            <p>Que tus 16 lleguen llenos de aventuras, canciones favoritas, amistades sinceras, momentos inolvidables y muchas oportunidades para descubrir todo lo que eres capaz de lograr.</p>
+            <div class="quote">Este día es todo tuyo 🍓</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="musica">
+      <div class="wrap">
+        <div class="section-kicker">Dale play a tu momento</div>
+        <h2>Un poquito de ROA 🎧</h2>
+        <p class="lead">Porque un cumpleaños también necesita su soundtrack. Elige una canción y disfrútala.</p>
+        <div class="music-panel">
+          <h3>Tu rincón musical 💿</h3>
+          <p>Selecciona una canción. El reproductor usa YouTube; no necesitas Spotify.</p>
+          <div class="track-list">
+            <button class="track active" data-video="feFKZjh8Xlo" data-title="FANTASÍA" onclick="playTrack(this)">▶ FANTASÍA <small>ROA</small></button>
+            <button class="track" data-video="1wCW8JbWr0U" data-title="PPC" onclick="playTrack(this)">▶ PPC <small>ROA, Hades66</small></button>
+          </div>
+          <iframe class="player" id="musicPlayer" src="https://www.youtube-nocookie.com/embed/feFKZjh8Xlo?rel=0" title="Música de ROA en YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+          <p class="music-tip">Si no comienza, pulsa reproducir dentro del video. YouTube puede mostrar anuncios o restricciones según la región.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="juego">
+      <div class="wrap">
+        <div class="section-kicker">¡A jugar!</div>
+        <h2>La cosecha de fresitas 🍓</h2>
+        <p class="lead">¡Tu misión es llenar la canastita con 16 fresas antes de que termine el tiempo!</p>
+        <div class="game-shell">
+          <div class="game-top">
+            <div class="score">🧺 Canasta: <span id="score">0</span> / 16</div>
+            <div class="score">⏱️ Tiempo: <span id="time">30</span> s</div>
+            <div class="score">🏆 Récord: <span id="best">0</span></div>
+          </div>
+          <div class="game-instructions"><strong>¿Cómo se juega?</strong><br>1. Pulsa «Comenzar». 2. Aparecerán fresas dentro del jardín. 3. Toca cada fresa para recogerla y sumar puntos. 4. ¡Consigue 16 antes de que el reloj llegue a cero! Puedes volver a jugar cuantas veces quieras.</div>
+          <div class="game-board" id="gameBoard" aria-label="Jardín de fresas. Pulsa las fresas que aparezcan.">
+            <div style="position:absolute;inset:0;display:grid;place-items:center;color:#668b57;font-weight:800;text-align:center;padding:25px;pointer-events:none" id="boardHint">Tu jardín está listo 🌱<br><small>¡Pulsa Comenzar para cosechar!</small></div>
+          </div>
+          <div class="game-controls">
+            <button class="btn primary" id="startGame" onclick="startGame()">Comenzar juego 🍓</button>
+            <button class="btn secondary" onclick="resetGame()">Reiniciar</button>
+          </div>
+          <div class="game-message" id="gameMessage" aria-live="polite">¡Vamos, Valentina! Tu canasta te espera.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="carta">
+      <div class="wrap">
+        <div class="section-kicker">Un mensaje para ti</div>
+        <h2>Abre esta cartita 💌</h2>
+        <p class="lead">Un deseo bonito para acompañarte en esta nueva etapa.</p>
+        <div class="letter">
+          <h3>Querida Valentina:</h3>
+          <p>¡Felices 16 años! Espero que hoy sonrías muchísimo y que cada momento de este día se convierta en un recuerdo bonito.</p>
+          <p>Nunca dejes de ser tú, de reír fuerte, de emocionarte por las cosas que te gustan y de perseguir eso que te hace feliz. No tengas miedo de soñar en grande: tienes un montón de cosas lindas por vivir y descubrir.</p>
+          <p>Que este nuevo año te traiga salud, amor, aventuras, buenas canciones, muchísimas fresas y personas que celebren tu felicidad de verdad.</p>
+          <p>Disfruta tus 16. ¡Te mereces un día increíble!</p>
+          <div class="letter-sign">Con mucho cariño ♡ 🍓</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section finale">
+      <div class="wrap">
+        <div class="section-kicker">Y recuerda siempre…</div>
+        <div class="finale-big">¡Eres única, Vale!</div>
+        <p class="lead">Que nunca se te acaben las razones para bailar, reír y llenar de color cada día.</p>
+        <button class="btn primary" onclick="celebrate()">Celebrar otra vez 🎉🍓</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>Hecho con muchísimo cariño para Valentina · 16 años · 🍓💗</footer>
+  <div class="toast" id="toast">¡Ñam! 🍓</div>
+
+  <script>
+    // Fresitas decorativas: al tocarlas desaparecen con un pequeño sonido.
+    const floatLayer = document.getElementById('floatLayer');
+    const berryEmojis = ['🍓','🍓','🍓','🍓','🍓','🍓','🍒'];
+    function makeFloatBerry() {
+      const b = document.createElement('button');
+      b.className = 'float-berry';
+      b.type = 'button';
+      b.textContent = berryEmojis[Math.floor(Math.random()*berryEmojis.length)];
+      b.setAttribute('aria-label','Comer fresita');
+      b.style.left = (2 + Math.random()*94) + '%';
+      b.style.top = (8 + Math.random()*84) + '%';
+      b.style.setProperty('--size',(18+Math.random()*18)+'px');
+      b.style.setProperty('--dur',(5+Math.random()*7)+'s');
+      b.addEventListener('click', () => {
+        crunch();
+        b.classList.add('eaten');
+        toast('¡Ñam, una fresita! 🍓');
+        setTimeout(()=>{ if(b.isConnected) b.remove(); makeFloatBerry(); },220);
+      });
+      floatLayer.appendChild(b);
+    }
+    for(let i=0;i<34;i++) makeFloatBerry();
+
+    let audioCtx;
+    function crunch(){
+      try{
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if(audioCtx.state==='suspended') audioCtx.resume();
+        const now=audioCtx.currentTime;
+        const buffer=audioCtx.createBuffer(1, audioCtx.sampleRate*.11, audioCtx.sampleRate);
+        const data=buffer.getChannelData(0);
+        for(let i=0;i<data.length;i++) data[i]=(Math.random()*2-1)*(1-i/data.length);
+        const noise=audioCtx.createBufferSource(); noise.buffer=buffer;
+        const filter=audioCtx.createBiquadFilter(); filter.type='highpass'; filter.frequency.value=850;
+        const gain=audioCtx.createGain(); gain.gain.setValueAtTime(.16,now); gain.gain.exponentialRampToValueAtTime(.001,now+.11);
+        noise.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination); noise.start(now);
+        const osc=audioCtx.createOscillator(); const og=audioCtx.createGain();
+        osc.type='sine'; osc.frequency.setValueAtTime(620,now); osc.frequency.exponentialRampToValueAtTime(330,now+.12);
+        og.gain.setValueAtTime(.09,now); og.gain.exponentialRampToValueAtTime(.001,now+.13);
+        osc.connect(og); og.connect(audioCtx.destination); osc.start(now); osc.stop(now+.14);
+      }catch(e){}
+    }
+    let toastTimer;
+    function toast(msg){
+      const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
+      clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),1300);
+    }
+    function celebrate(){
+      const bits=['🍓','💗','✨','🍒','🎀','💕','🌸'];
+      for(let i=0;i<55;i++){
+        const el=document.createElement('div'); el.className='confetti'; el.textContent=bits[Math.floor(Math.random()*bits.length)];
+        el.style.left=Math.random()*100+'vw'; el.style.top=(-5-Math.random()*30)+'vh';
+        el.style.animationDelay=Math.random()*.8+'s'; document.body.appendChild(el);
+        setTimeout(()=>el.remove(),3200);
+      }
+      toast('¡Feliz cumpleaños, Valentina! 💗');
+    }
+    function playTrack(btn){
+      document.querySelectorAll('.track').forEach(x=>x.classList.remove('active'));
+      btn.classList.add('active');
+      const id=btn.dataset.video;
+      document.getElementById('musicPlayer').src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+    }
+
+    // Juego de cosecha: las fresas aparecen en distintas posiciones del jardín.
+    let score=0, timeLeft=30, gameInterval=null, spawnInterval=null, playing=false;
+    let best=Number(localStorage.getItem('valeBerryBest')||0);
+    document.getElementById('best').textContent=best;
+    const board=document.getElementById('gameBoard');
+    const hint=document.getElementById('boardHint');
+    function updateGame(){
+      document.getElementById('score').textContent=score;
+      document.getElementById('time').textContent=timeLeft;
+    }
+    function spawnBerry(){
+      if(!playing) return;
+      const berry=document.createElement('button');
+      berry.className='berry-target'; berry.type='button'; berry.textContent='🍓';
+      berry.setAttribute('aria-label','Recoger esta fresa');
+      const maxX=Math.max(8,board.clientWidth-65), maxY=Math.max(80,board.clientHeight-70);
+      berry.style.left=(10+Math.random()*(maxX-10))+'px';
+      berry.style.top=(55+Math.random()*(maxY-55))+'px';
+      berry.addEventListener('click',()=>{
+        if(!playing || !berry.isConnected) return;
+        score++; crunch(); berry.remove(); updateGame();
+        document.getElementById('gameMessage').textContent= score>=16 ? '¡Lo lograste! ¡Canasta llena, reina de las fresas! 🍓🏆' : '¡Bien hecho! Una fresita más para tu canasta.';
+        if(score>=16) endGame(true);
+      });
+      board.appendChild(berry);
+      setTimeout(()=>{if(berry.isConnected) berry.remove()},2300);
+    }
+    function startGame(){
+      clearInterval(gameInterval); clearInterval(spawnInterval);
+      score=0; timeLeft=30; playing=true; updateGame();
+      board.querySelectorAll('.berry-target').forEach(x=>x.remove());
+      hint.style.display='none';
+      document.getElementById('gameMessage').textContent='¡En marcha! Toca las fresas que aparezcan. 🍓';
+      document.getElementById('startGame').textContent='Jugando… 🍓';
+      spawnBerry(); spawnInterval=setInterval(spawnBerry,650);
+      gameInterval=setInterval(()=>{
+        timeLeft--; updateGame();
+        if(timeLeft<=0) endGame(false);
+      },1000);
+    }
+    function endGame(won){
+      if(!playing) return;
+      playing=false; clearInterval(gameInterval); clearInterval(spawnInterval);
+      board.querySelectorAll('.berry-target').forEach(x=>x.remove());
+      document.getElementById('startGame').textContent='Jugar otra vez 🍓';
+      if(score>best){best=score;localStorage.setItem('valeBerryBest',best);document.getElementById('best').textContent=best;}
+      if(won){document.getElementById('gameMessage').textContent='¡MISIÓN CUMPLIDA! Conseguistе las 16 fresitas. ¡Feliz cumpleaños! 🎉'; celebrate();}
+      else document.getElementById('gameMessage').textContent='¡Se acabó el tiempo! Conseguistе '+score+' fresitas. Pulsa «Jugar otra vez» para intentarlo de nuevo. 💗';
+    }
+    function resetGame(){
+      clearInterval(gameInterval); clearInterval(spawnInterval); playing=false; score=0; timeLeft=30; updateGame();
+      board.querySelectorAll('.berry-target').forEach(x=>x.remove());
+      hint.style.display='grid'; document.getElementById('startGame').textContent='Comenzar juego 🍓';
+      document.getElementById('gameMessage').textContent='¡Jardín reiniciado! Cuando quieras, vuelve a comenzar.';
+    }
+  </script>
+</body>
+</html>
