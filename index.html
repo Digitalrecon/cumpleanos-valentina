@@ -1,1 +1,602 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f4">
+<title>Los 16 de Valentina 🍓</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
+:root {
+  --pink: #f5b8c9;
+  --dark: #b93e62;
+  --red: #e95b78;
+  --cream: #fff8f5;
+  --text: #784355;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 35px 20px;
+  position: relative;
+  background:
+    radial-gradient(circle at 15% 20%, #ffe1e9 0, transparent 35%),
+    radial-gradient(circle at 85% 80%, #ffdce5 0, transparent 35%),
+    #fff5f7;
+}
+
+.tag {
+  background: white;
+  padding: 9px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--dark);
+  box-shadow: 0 4px 15px #e6a7b522;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  color: var(--dark);
+  font-size: clamp(42px, 9vw, 85px);
+  margin: 20px 0 8px;
+}
+
+.hero h2 {
+  color: #d66b88;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(22px, 5vw, 35px);
+  margin: 0 0 20px;
+}
+
+.hero p {
+  max-width: 480px;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.strawberry {
+  font-size: 70px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+.btn {
+  border: none;
+  padding: 14px 25px;
+  border-radius: 30px;
+  background: var(--red);
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 6px 18px #e95b7840;
+  transition: .25s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  background: var(--dark);
+}
+
+.btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+section {
+  padding: 75px 20px;
+  text-align: center;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--dark);
+  font-size: clamp(30px, 6vw, 43px);
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 14px;
+  margin: 0 auto 35px;
+  line-height: 1.7;
+}
+
+.container {
+  width: min(100%, 720px);
+  margin: auto;
+}
+
+.card {
+  background: white;
+  border-radius: 25px;
+  padding: 30px 22px;
+  box-shadow: 0 10px 35px #b93e6210;
+  margin: 20px auto;
+}
+
+#bienvenida {
+  display: none;
+  background: #fff0f4;
+  padding: 25px;
+  border-radius: 20px;
+  line-height: 1.8;
+  margin-top: 20px;
+  animation: appear .5s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* PASTEL */
+
+.cake {
+  font-size: 100px;
+  margin: 20px;
+  filter: drop-shadow(0 8px 8px #b93e6220);
+}
+
+.candles {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+  max-width: 400px;
+  margin: 25px auto;
+}
+
+.candle {
+  background: #ffd7a3;
+  border-radius: 5px 5px 2px 2px;
+  height: 36px;
+  position: relative;
+  border: none;
+}
+
+.candle::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 15px;
+  background: #ffb52e;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(45deg);
+  top: -16px;
+  left: 8px;
+  box-shadow: 0 0 12px #ffb52e;
+}
+
+.candle.off::before {
+  display: none;
+}
+
+.counter {
+  color: var(--dark);
+  font-size: 25px;
+  font-weight: bold;
+}
+
+/* MÚSICA */
+
+.music-icon {
+  font-size: 65px;
+  margin: 15px;
+}
+
+.spotify {
+  background: #1db954;
+  color: white;
+  display: inline-block;
+  text-decoration: none;
+  border-radius: 30px;
+  padding: 14px 25px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+/* JUEGO */
+
+.strawberry-game {
+  font-size: 65px;
+  background: #fff0f4;
+  border-radius: 20px;
+  padding: 25px;
+  margin: 20px auto;
+  max-width: 350px;
+  min-height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.score {
+  font-size: 28px;
+  color: var(--dark);
+  font-weight: bold;
+}
+
+/* CARTA */
+
+.envelope {
+  font-size: 85px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.envelope:hover {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.letter {
+  display: none;
+  text-align: left;
+  background: #fff4e9;
+  padding: 28px;
+  border-radius: 15px;
+  line-height: 1.9;
+  margin-top: 20px;
+  border: 1px solid #f5d9cf;
+  animation: appear .6s ease;
+}
+
+footer {
+  text-align: center;
+  background: #f8dce5;
+  padding: 35px 20px;
+  color: var(--dark);
+  line-height: 2;
+}
+
+.floating {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10;
+  animation: rise 3s linear forwards;
+}
+
+@keyframes rise {
+  0% { transform: translateY(0) rotate(0); opacity: 1; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+@media(max-width:480px) {
+  section { padding: 55px 16px; }
+  .card { padding: 25px 15px; }
+  .candles { gap: 7px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PORTADA -->
+<header class="hero">
+  <div class="tag">✨ 2 DE DICIEMBRE · DÍA ESPECIAL ✨</div>
+
+  <div class="strawberry">🍓</div>
+
+  <h1>¡Felices 16, Valentina!</h1>
+
+  <h2>Un día tan dulce como tú</h2>
+
+  <p>
+    Hoy comienza una nueva aventura.
+    Esta pequeña página está hecha especialmente para ti,
+    con mucho cariño y algunas sorpresas.
+  </p>
+
+  <button class="btn" onclick="abrirBienvenida()">
+    Abrir mi sorpresa 🎁
+  </button>
+
+  <div id="bienvenida">
+    <h2>¡Sorpresa, Valentina! 💗</h2>
+    <p>
+      Espero que hoy sonrías muchísimo, que cumplas tus sueños
+      y que nunca te falten motivos para ser feliz.
+      ¡Disfruta tus 16!
+    </p>
+    <p>🍓🎂💗✨</p>
+  </div>
+
+  <div style="position:absolute;bottom:20px;font-size:13px;color:#bd7188">
+    Desliza para descubrir más ↓
+  </div>
+</header>
+
+<!-- PASTEL -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Tu pastel de cumpleaños 🎂</h2>
+
+    <p class="subtitle">
+      16 velitas, 16 deseos y muchísimos sueños por cumplir.
+    </p>
+
+    <div class="card">
+      <div class="cake">🎂</div>
+
+      <div class="counter">
+        <span id="remaining">16</span> velitas encendidas
+      </div>
+
+      <div class="candles" id="candles"></div>
+
+      <button class="btn" id="blow" onclick="apagarVela()">
+        🕯️ Apagar una velita
+      </button>
+
+      <p id="wish"></p>
+    </div>
+  </div>
+</section>
+
+<!-- MÚSICA -->
+<section style="background:#fff0f4">
+  <div class="container">
+    <h2 class="section-title">Tu rincón musical 🎧</h2>
+
+    <p class="subtitle">
+      Porque un cumpleaños sin tu música favorita no sería lo mismo.
+    </p>
+
+    <div class="card">
+      <div class="music-icon">🎵💗</div>
+
+      <h2 style="color:#b93e62">La música de ROA</h2>
+
+      <p>
+        Tus canciones favoritas para acompañar
+        esta nueva etapa.
+      </p>
+
+      <a class="spotify"
+         href="https://open.spotify.com/search/ROA"
+         target="_blank" rel="noopener">
+        Escuchar ROA en Spotify ↗
+      </a>
+
+      <p style="font-size:12px;color:#aa8290;margin-top:20px">
+        Puedes escuchar tu música mientras exploras esta página.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- JUEGO -->
+<section>
+  <div class="container">
+    <h2 class="section-title">¡Atrapa las fresitas! 🍓</h2>
+
+    <p class="subtitle">
+      Un pequeño juego para la cumpleañera.
+      ¡Intenta conseguir 16 fresitas!
+    </p>
+
+    <div class="card">
+      <div class="score">
+        Puntuación: <span id="score">0</span> 🍓
+      </div>
+
+      <div class="strawberry-game" id="game">
+        🍓
+      </div>
+
+      <button class="btn" onclick="recogerFresa()">
+        ¡Recoger una fresa!
+      </button>
+
+      <p id="game-message"></p>
+
+      <button class="btn"
+        style="background:#dba2b4;margin-top:10px"
+        onclick="reiniciarJuego()">
+        Reiniciar juego
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- CARTA -->
+<section style="background:#fff0f4">
+  <div class="container">
+    <h2 class="section-title">Una cartita para ti 💌</h2>
+
+    <p class="subtitle">
+      Hay algo que quiero decirte en este día especial.
+    </p>
+
+    <div class="card">
+      <div class="envelope" onclick="abrirCarta()">💌</div>
+
+      <p>Toca el sobre para descubrir tu carta.</p>
+
+      <div class="letter" id="letter">
+        <h2 style="color:#b93e62">Querida Valentina:</h2>
+
+        Hoy cumples 16 años y quiero desearte
+        muchísima felicidad.
+
+        Nunca dejes de soñar, de reír, de bailar
+        y de ser tú misma.
+
+        Que esta nueva etapa venga llena de aventuras,
+        personas bonitas y momentos inolvidables.
+
+        Que todos tus sueños se hagan realidad
+        y que siempre tengas motivos para sonreír.
+
+        <br><br>
+
+        ¡Feliz cumpleaños! ❤️
+
+        <br><br>
+
+        Con mucho cariño,<br>
+        <strong>Tu primo. 🍓</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<footer>
+  <h2 style="font-family:'Playfair Display',serif">
+    16 años siendo única 🍓
+  </h2>
+
+  <p>
+    Que la vida siempre te regale motivos para sonreír.
+  </p>
+
+  <p>Hecho con mucho cariño para Valentina ♥</p>
+
+  <button class="btn" onclick="lluviaDeAmor()">
+    ¡Una última sorpresa! ✨
+  </button>
+</footer>
+
+<script>
+
+// BIENVENIDA
+function abrirBienvenida() {
+  const box = document.getElementById('bienvenida');
+  box.style.display = box.style.display === 'block' ? 'none' : 'block';
+  if (box.style.display === 'block') {
+    box.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
+
+// CREAR 16 VELITAS
+let velas = 16;
+
+const candles = document.getElementById('candles');
+
+for(let i=0; i<16; i++) {
+  const candle = document.createElement('button');
+  candle.className = 'candle';
+  candle.title = 'Velita ' + (i+1);
+  candle.setAttribute('aria-label','Velita '+(i+1));
+  candle.onclick = () => apagarVela(i);
+  candles.appendChild(candle);
+}
+
+// APAGAR VELITAS
+function apagarVela(index) {
+  if(velas <= 0) return;
+
+  const candleElements = document.querySelectorAll('.candle');
+
+  if(index !== undefined) {
+    if(candleElements[index].classList.contains('off')) return;
+    candleElements[index].classList.add('off');
+  } else {
+    const next = [...candleElements].find(c => !c.classList.contains('off'));
+    if(!next) return;
+    next.classList.add('off');
+  }
+
+  velas--;
+
+  document.getElementById('remaining').textContent = velas;
+
+  if(velas === 0) {
+    document.getElementById('wish').innerHTML =
+      '✨ ¡Que todos tus deseos se cumplan, Valentina! 💗';
+    document.getElementById('blow').disabled = true;
+    lluviaDeAmor();
+  }
+}
+
+// JUEGO DE FRESAS
+let score = 0;
+
+function recogerFresa() {
+  if(score >= 16) return;
+
+  score++;
+
+  document.getElementById('score').textContent = score;
+
+  const game = document.getElementById('game');
+  game.innerHTML = ['🍓','🍓💗','🍓✨','🍓🍓'][Math.floor(Math.random()*4)];
+
+  if(score === 16) {
+    document.getElementById('game-message').innerHTML =
+      '👑 ¡La reina de las fresas! ¡Ganaste!';
+    lluviaDeAmor();
+  }
+}
+
+function reiniciarJuego() {
+  score = 0;
+  document.getElementById('score').textContent = 0;
+  document.getElementById('game').innerHTML = '🍓';
+  document.getElementById('game-message').innerHTML = '';
+}
+
+// ABRIR CARTA
+function abrirCarta() {
+  const letter = document.getElementById('letter');
+
+  letter.style.display =
+    letter.style.display === 'block' ? 'none' : 'block';
+}
+
+// LLUVIA DE EMOJIS
+function lluviaDeAmor() {
+  const emojis = ['🍓','💗','💕','✨','❤️','🌸'];
+
+  for(let i=0; i<35; i++) {
+    setTimeout(() => {
+      const element = document.createElement('div');
+
+      element.className = 'floating';
+      element.textContent =
+        emojis[Math.floor(Math.random()*emojis.length)];
+
+      element.style.left = Math.random()*100 + 'vw';
+      element.style.bottom = '-40px';
+      element.style.fontSize = (20 + Math.random()*25) + 'px';
+
+      document.body.appendChild(element);
+
+      setTimeout(() => element.remove(),3000);
+    }, i*80);
+  }
+}
+
+</script>
+
+</body>
+</html>
+
