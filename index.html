@@ -192,143 +192,342 @@
   <footer>Hecho con muchísimo cariño para Valentina · 16 años · 🍓💗</footer>
   <div class="toast" id="toast">¡Ñam! 🍓</div>
 
-  <script>
-    // Fresitas decorativas: al tocarlas desaparecen con un pequeño sonido.
-    const floatLayer = document.getElementById('floatLayer');
-    const berryEmojis = ['🍓','🍓','🍓','🍓','🍓','🍓','🍒'];
-    function makeFloatBerry() {
-      const b = document.createElement('button');
-      b.className = 'float-berry';
-      b.type = 'button';
-      b.textContent = berryEmojis[Math.floor(Math.random()*berryEmojis.length)];
-      b.setAttribute('aria-label','Comer fresita');
-      b.style.left = (2 + Math.random()*94) + '%';
-      b.style.top = (8 + Math.random()*84) + '%';
-      b.style.setProperty('--size',(18+Math.random()*18)+'px');
-      b.style.setProperty('--dur',(5+Math.random()*7)+'s');
-      b.addEventListener('click', () => {
-        crunch();
-        b.classList.add('eaten');
-        toast('¡Ñam, una fresita! 🍓');
-        setTimeout(()=>{ if(b.isConnected) b.remove(); makeFloatBerry(); },220);
-      });
-      floatLayer.appendChild(b);
-    }
-    for(let i=0;i<34;i++) makeFloatBerry();
 
-    let audioCtx;
-    function crunch(){
-      try{
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        if(audioCtx.state==='suspended') audioCtx.resume();
-        const now=audioCtx.currentTime;
-        const buffer=audioCtx.createBuffer(1, audioCtx.sampleRate*.11, audioCtx.sampleRate);
-        const data=buffer.getChannelData(0);
-        for(let i=0;i<data.length;i++) data[i]=(Math.random()*2-1)*(1-i/data.length);
-        const noise=audioCtx.createBufferSource(); noise.buffer=buffer;
-        const filter=audioCtx.createBiquadFilter(); filter.type='highpass'; filter.frequency.value=850;
-        const gain=audioCtx.createGain(); gain.gain.setValueAtTime(.16,now); gain.gain.exponentialRampToValueAtTime(.001,now+.11);
-        noise.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination); noise.start(now);
-        const osc=audioCtx.createOscillator(); const og=audioCtx.createGain();
-        osc.type='sine'; osc.frequency.setValueAtTime(620,now); osc.frequency.exponentialRampToValueAtTime(330,now+.12);
-        og.gain.setValueAtTime(.09,now); og.gain.exponentialRampToValueAtTime(.001,now+.13);
-        osc.connect(og); og.connect(audioCtx.destination); osc.start(now); osc.stop(now+.14);
-      }catch(e){}
-    }
-    let toastTimer;
-    function toast(msg){
-      const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
-      clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),1300);
-    }
-    function celebrate(){
-      const bits=['🍓','💗','✨','🍒','🎀','💕','🌸'];
-      for(let i=0;i<55;i++){
-        const el=document.createElement('div'); el.className='confetti'; el.textContent=bits[Math.floor(Math.random()*bits.length)];
-        el.style.left=Math.random()*100+'vw'; el.style.top=(-5-Math.random()*30)+'vh';
-        el.style.animationDelay=Math.random()*.8+'s'; document.body.appendChild(el);
-        setTimeout(()=>el.remove(),3200);
+<script>
+  // ==========================================
+  // FRESITAS DECORATIVAS
+  // ==========================================
+
+  const floatLayer = document.getElementById('floatLayer');
+  const berryEmojis = ['🍓','🍓','🍓','🍓','🍓','🍓','🍒'];
+
+  function makeFloatBerry() {
+    const b = document.createElement('button');
+    b.className = 'float-berry';
+    b.type = 'button';
+    b.textContent = berryEmojis[Math.floor(Math.random() * berryEmojis.length)];
+    b.setAttribute('aria-label', 'Comer fresita');
+    b.style.left = (2 + Math.random() * 94) + '%';
+    b.style.top = (8 + Math.random() * 84) + '%';
+    b.style.setProperty('--size', (18 + Math.random() * 18) + 'px');
+    b.style.setProperty('--dur', (5 + Math.random() * 7) + 's');
+
+    b.addEventListener('click', () => {
+      crunch();
+      b.classList.add('eaten');
+      toast('¡Ñam, una fresita! 🍓');
+
+      setTimeout(() => {
+        if (b.isConnected) b.remove();
+        makeFloatBerry();
+      }, 220);
+    });
+
+    floatLayer.appendChild(b);
+  }
+
+  for (let i = 0; i < 34; i++) {
+    makeFloatBerry();
+  }
+
+  // ==========================================
+  // SONIDO DE MORDER FRESITAS
+  // ==========================================
+
+  let audioCtx;
+
+  function crunch() {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
       }
-      toast('¡Feliz cumpleaños, Valentina! 💗');
+
+      const now = audioCtx.currentTime;
+      const buffer = audioCtx.createBuffer(
+        1,
+        audioCtx.sampleRate * 0.11,
+        audioCtx.sampleRate
+      );
+
+      const data = buffer.getChannelData(0);
+
+      for (let i = 0; i < data.length; i++) {
+        data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+      }
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.value = 850;
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      noise.start(now);
+
+      const osc = audioCtx.createOscillator();
+      const og = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(620, now);
+      osc.frequency.exponentialRampToValueAtTime(330, now + 0.12);
+
+      og.gain.setValueAtTime(0.09, now);
+      og.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+
+      osc.connect(og);
+      og.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.14);
+
+    } catch (e) {
+      console.log('Sonido de fresita no disponible:', e);
     }
-    function playTrack(btn){
-      document.querySelectorAll('.track').forEach(x=>x.classList.remove('active'));
-      btn.classList.add('active');
-      const id=btn.dataset.video;
-      document.getElementById('musicPlayer').src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+  }
+
+  // ==========================================
+  // NOTIFICACIONES
+  // ==========================================
+
+  let toastTimer;
+
+  function toast(msg) {
+    const el = document.getElementById('toast');
+
+    el.textContent = msg;
+    el.classList.add('show');
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+      el.classList.remove('show');
+    }, 1300);
+  }
+
+  // ==========================================
+  // CONFETI Y CELEBRACIÓN
+  // ==========================================
+
+  function celebrate() {
+    const bits = ['🍓','💗','✨','🍒','🎀','💕','🌸'];
+
+    for (let i = 0; i < 55; i++) {
+      const el = document.createElement('div');
+
+      el.className = 'confetti';
+      el.textContent = bits[Math.floor(Math.random() * bits.length)];
+
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.top = (-5 - Math.random() * 30) + 'vh';
+      el.style.animationDelay = Math.random() * 0.8 + 's';
+
+      document.body.appendChild(el);
+
+      setTimeout(() => el.remove(), 3200);
     }
 
-    // Juego de cosecha: las fresas aparecen en distintas posiciones del jardín.
-    let score=0, timeLeft=30, gameInterval=null, spawnInterval=null, playing=false;
-    let best=Number(localStorage.getItem('valeBerryBest')||0);
-    document.getElementById('best').textContent=best;
-    const board=document.getElementById('gameBoard');
-    const hint=document.getElementById('boardHint');
-    function updateGame(){
-      document.getElementById('score').textContent=score;
-      document.getElementById('time').textContent=timeLeft;
-    }
-    function spawnBerry(){
-      if(!playing) return;
-      const berry=document.createElement('button');
-      berry.className='berry-target'; berry.type='button'; berry.textContent='🍓';
-      berry.setAttribute('aria-label','Recoger esta fresa');
-      const maxX=Math.max(8,board.clientWidth-65), maxY=Math.max(80,board.clientHeight-70);
-      berry.style.left=(10+Math.random()*(maxX-10))+'px';
-      berry.style.top=(55+Math.random()*(maxY-55))+'px';
-      berry.addEventListener('click',()=>{
-        if(!playing || !berry.isConnected) return;
-        score++; crunch(); berry.remove(); updateGame();
-        document.getElementById('gameMessage').textContent= score>=16 ? '¡Lo lograste! ¡Canasta llena, reina de las fresas! 🍓🏆' : '¡Bien hecho! Una fresita más para tu canasta.';
-        if(score>=16) endGame(true);
+    toast('¡Feliz cumpleaños, Valentina! 💗');
+  }
+
+  // ==========================================
+  // MÚSICA - OMAR COURTZ
+  // ==========================================
+
+  const musica = document.getElementById('musica');
+
+  if (musica) {
+    musica.volume = 0.7;
+
+    window.addEventListener('load', () => {
+      musica.play().catch(error => {
+        console.log(
+          'El navegador bloqueó la reproducción automática:',
+          error
+        );
       });
-      board.appendChild(berry);
-      setTimeout(()=>{if(berry.isConnected) berry.remove()},2300);
+    });
+  }
+
+  // ==========================================
+  // JUEGO: COSECHA DE 16 FRESITAS
+  // ==========================================
+
+  let score = 0;
+  let timeLeft = 30;
+  let gameInterval = null;
+  let spawnInterval = null;
+  let playing = false;
+
+  let best = 0;
+
+  try {
+    best = Number(localStorage.getItem('valeBerryBest') || 0);
+  } catch (e) {
+    best = 0;
+  }
+
+  document.getElementById('best').textContent = best;
+
+  const board = document.getElementById('gameBoard');
+  const hint = document.getElementById('boardHint');
+
+  function updateGame() {
+    document.getElementById('score').textContent = score;
+    document.getElementById('time').textContent = timeLeft;
+  }
+
+  // Crear fresas dentro del jardín
+
+  function spawnBerry() {
+    if (!playing) return;
+
+    const berry = document.createElement('button');
+
+    berry.className = 'berry-target';
+    berry.type = 'button';
+    berry.textContent = '🍓';
+    berry.setAttribute('aria-label', 'Recoger esta fresa');
+
+    const maxX = Math.max(8, board.clientWidth - 65);
+    const maxY = Math.max(80, board.clientHeight - 70);
+
+    berry.style.left = (10 + Math.random() * (maxX - 10)) + 'px';
+    berry.style.top = (55 + Math.random() * (maxY - 55)) + 'px';
+
+    berry.addEventListener('click', () => {
+      if (!playing || !berry.isConnected) return;
+
+      score++;
+
+      crunch();
+      berry.remove();
+      updateGame();
+
+      document.getElementById('gameMessage').textContent =
+        score >= 16
+          ? '¡Lo lograste! ¡Canasta llena, reina de las fresas! 🍓🏆'
+          : '¡Bien hecho! Una fresita más para tu canasta.';
+
+      if (score >= 16) {
+        endGame(true);
+      }
+    });
+
+    board.appendChild(berry);
+
+    setTimeout(() => {
+      if (berry.isConnected) berry.remove();
+    }, 2300);
+  }
+
+  // Iniciar juego
+
+  function startGame() {
+    clearInterval(gameInterval);
+    clearInterval(spawnInterval);
+
+    score = 0;
+    timeLeft = 30;
+    playing = true;
+
+    updateGame();
+
+    board.querySelectorAll('.berry-target').forEach(x => x.remove());
+
+    hint.style.display = 'none';
+
+    document.getElementById('gameMessage').textContent =
+      '¡En marcha! Toca las fresas que aparezcan. 🍓';
+
+    document.getElementById('startGame').textContent = 'Jugando… 🍓';
+
+    spawnBerry();
+
+    spawnInterval = setInterval(spawnBerry, 650);
+
+    gameInterval = setInterval(() => {
+      timeLeft--;
+      updateGame();
+
+      if (timeLeft <= 0) {
+        endGame(false);
+      }
+    }, 1000);
+  }
+
+  // Finalizar juego
+
+  function endGame(won) {
+    if (!playing) return;
+
+    playing = false;
+
+    clearInterval(gameInterval);
+    clearInterval(spawnInterval);
+
+    board.querySelectorAll('.berry-target').forEach(x => x.remove());
+
+    document.getElementById('startGame').textContent = 'Jugar otra vez 🍓';
+
+    if (score > best) {
+      best = score;
+
+      try {
+        localStorage.setItem('valeBerryBest', best);
+      } catch (e) {}
+
+      document.getElementById('best').textContent = best;
     }
-    function startGame(){
-      clearInterval(gameInterval); clearInterval(spawnInterval);
-      score=0; timeLeft=30; playing=true; updateGame();
-      board.querySelectorAll('.berry-target').forEach(x=>x.remove());
-      hint.style.display='none';
-      document.getElementById('gameMessage').textContent='¡En marcha! Toca las fresas que aparezcan. 🍓';
-      document.getElementById('startGame').textContent='Jugando… 🍓';
-      spawnBerry(); spawnInterval=setInterval(spawnBerry,650);
-      gameInterval=setInterval(()=>{
-        timeLeft--; updateGame();
-        if(timeLeft<=0) endGame(false);
-      },1000);
+
+    if (won) {
+      document.getElementById('gameMessage').textContent =
+        '¡MISIÓN CUMPLIDA! Conseguistе las 16 fresitas. ¡Feliz cumpleaños! 🎉';
+
+      celebrate();
+
+    } else {
+      document.getElementById('gameMessage').textContent =
+        '¡Se acabó el tiempo! Conseguistе ' +
+        score +
+        ' fresitas. Pulsa «Jugar otra vez» para intentarlo de nuevo. 💗';
     }
-    function endGame(won){
-      if(!playing) return;
-      playing=false; clearInterval(gameInterval); clearInterval(spawnInterval);
-      board.querySelectorAll('.berry-target').forEach(x=>x.remove());
-      document.getElementById('startGame').textContent='Jugar otra vez 🍓';
-      if(score>best){best=score;localStorage.setItem('valeBerryBest',best);document.getElementById('best').textContent=best;}
-      if(won){document.getElementById('gameMessage').textContent='¡MISIÓN CUMPLIDA! Conseguistе las 16 fresitas. ¡Feliz cumpleaños! 🎉'; celebrate();}
-      else document.getElementById('gameMessage').textContent='¡Se acabó el tiempo! Conseguistе '+score+' fresitas. Pulsa «Jugar otra vez» para intentarlo de nuevo. 💗';
-    }
-    function resetGame(){
-      clearInterval(gameInterval); clearInterval(spawnInterval); playing=false; score=0; timeLeft=30; updateGame();
-      board.querySelectorAll('.berry-target').forEach(x=>x.remove());
-      hint.style.display='grid'; document.getElementById('startGame').textContent='Comenzar juego 🍓';
-      document.getElementById('gameMessage').textContent='¡Jardín reiniciado! Cuando quieras, vuelve a comenzar.';
-    }
-  </script>
-  <audio id="musica" autoplay loop preload="auto">
+  }
+
+  // Reiniciar juego
+
+  function resetGame() {
+    clearInterval(gameInterval);
+    clearInterval(spawnInterval);
+
+    playing = false;
+    score = 0;
+    timeLeft = 30;
+
+    updateGame();
+
+    board.querySelectorAll('.berry-target').forEach(x => x.remove());
+
+    hint.style.display = 'grid';
+
+    document.getElementById('startGame').textContent = 'Comenzar juego 🍓';
+
+    document.getElementById('gameMessage').textContent =
+      '¡Jardín reiniciado! Cuando quieras, vuelve a comenzar.';
+  }
+</script>
+
+<audio id="musica" autoplay loop preload="auto">
   <source src="./Omar%20Courtz.mp3" type="audio/mpeg">
 </audio>
 
-<script>
-window.addEventListener("load", () => {
-  const musica = document.getElementById("musica");
-  musica.volume = 0.7;
-
-  musica.play().catch(error => {
-    console.log("Autoplay bloqueado por el navegador", error);
-  });
-});
-</script>
-
 </body>
 </html>
-</body>
-</html>
+
