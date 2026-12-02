@@ -137,23 +137,7 @@
       </div>
     </section>
 
-    <section class="section" id="musica">
-      <div class="wrap">
-        <div class="section-kicker">Dale play a tu momento</div>
-        <h2>Un poquito de ROA 🎧</h2>
-        <p class="lead">Porque un cumpleaños también necesita su soundtrack. Elige una canción y disfrútala.</p>
-        <div class="music-panel">
-          <h3>Tu rincón musical 💿</h3>
-          <p>Selecciona una canción. El reproductor usa YouTube; no necesitas Spotify.</p>
-          <div class="track-list">
-            <button class="track active" data-video="feFKZjh8Xlo" data-title="FANTASÍA" onclick="playTrack(this)">▶ FANTASÍA <small>ROA</small></button>
-            <button class="track" data-video="1wCW8JbWr0U" data-title="PPC" onclick="playTrack(this)">▶ PPC <small>ROA, Hades66</small></button>
-          </div>
-          <iframe class="player" id="musicPlayer" src="https://www.youtube-nocookie.com/embed/feFKZjh8Xlo?rel=0" title="Música de ROA en YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-          <p class="music-tip">Si no comienza, pulsa reproducir dentro del video. YouTube puede mostrar anuncios o restricciones según la región.</p>
-        </div>
-      </div>
-    </section>
+   
 
     <section class="section" id="juego">
       <div class="wrap">
@@ -329,5 +313,22 @@
       document.getElementById('gameMessage').textContent='¡Jardín reiniciado! Cuando quieras, vuelve a comenzar.';
     }
   </script>
+  <audio id="musica" autoplay loop preload="auto">
+  <source src="./Omar%20Courtz.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+window.addEventListener("load", () => {
+  const musica = document.getElementById("musica");
+  musica.volume = 0.7;
+
+  musica.play().catch(error => {
+    console.log("Autoplay bloqueado por el navegador", error);
+  });
+});
+</script>
+
+</body>
+</html>
 </body>
 </html>
