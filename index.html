@@ -194,6 +194,12 @@
 
 
 
+
+<!-- MÚSICA DE FONDO: DEBE ESTAR ANTES DEL SCRIPT -->
+<audio id="musica" autoplay loop preload="auto">
+  <source src="./Omar%20Courtz.mp3" type="audio/mpeg">
+</audio>
+
 <script>
   // ==========================================
   // FRESITAS DECORATIVAS
@@ -350,7 +356,7 @@
   const musica = document.getElementById('musica');
 
   async function iniciarMusica() {
-    if (!musica) return;
+    if (!musica || !musica.paused) return;
 
     try {
       musica.volume = 0.7;
@@ -364,8 +370,6 @@
   if (musica) {
     window.addEventListener('load', iniciarMusica);
 
-    // Si el navegador bloquea el autoplay,
-    // comienza con el primer toque o pulsación de tecla.
     document.addEventListener('pointerdown', iniciarMusica, {
       once: true
     });
@@ -406,7 +410,7 @@
     if (timeElement) timeElement.textContent = timeLeft;
   }
 
-  // Crear fresas dentro del jardín
+  // CREAR FRESAS DENTRO DEL JARDÍN
 
   function spawnBerry() {
     if (!playing || !board) return;
@@ -453,7 +457,7 @@
     }, 2300);
   }
 
-  // Iniciar juego
+  // INICIAR JUEGO
 
   function startGame() {
     if (!board) return;
@@ -472,13 +476,17 @@
     if (hint) hint.style.display = 'none';
 
     const gameMessage = document.getElementById('gameMessage');
+
     if (gameMessage) {
       gameMessage.textContent =
         '¡En marcha! Toca las fresas que aparezcan. 🍓';
     }
 
     const startButton = document.getElementById('startGame');
-    if (startButton) startButton.textContent = 'Jugando… 🍓';
+
+    if (startButton) {
+      startButton.textContent = 'Jugando… 🍓';
+    }
 
     spawnBerry();
     spawnInterval = setInterval(spawnBerry, 650);
@@ -493,7 +501,7 @@
     }, 1000);
   }
 
-  // Finalizar juego
+  // FINALIZAR JUEGO
 
   function endGame(won) {
     if (!playing) return;
@@ -508,7 +516,10 @@
     }
 
     const startButton = document.getElementById('startGame');
-    if (startButton) startButton.textContent = 'Jugar otra vez 🍓';
+
+    if (startButton) {
+      startButton.textContent = 'Jugar otra vez 🍓';
+    }
 
     if (score > best) {
       best = score;
@@ -518,7 +529,10 @@
       } catch (e) {}
 
       const bestElement = document.getElementById('best');
-      if (bestElement) bestElement.textContent = best;
+
+      if (bestElement) {
+        bestElement.textContent = best;
+      }
     }
 
     const gameMessage = document.getElementById('gameMessage');
@@ -541,7 +555,7 @@
     }
   }
 
-  // Reiniciar juego
+  // REINICIAR JUEGO
 
   function resetGame() {
     clearInterval(gameInterval);
@@ -557,12 +571,18 @@
       board.querySelectorAll('.berry-target').forEach(x => x.remove());
     }
 
-    if (hint) hint.style.display = 'grid';
+    if (hint) {
+      hint.style.display = 'grid';
+    }
 
     const startButton = document.getElementById('startGame');
-    if (startButton) startButton.textContent = 'Comenzar juego 🍓';
+
+    if (startButton) {
+      startButton.textContent = 'Comenzar juego 🍓';
+    }
 
     const gameMessage = document.getElementById('gameMessage');
+
     if (gameMessage) {
       gameMessage.textContent =
         '¡Jardín reiniciado! Cuando quieras, vuelve a comenzar.';
@@ -570,12 +590,6 @@
   }
 </script>
 
-<!-- MÚSICA DE FONDO -->
-<audio id="musica" autoplay loop preload="auto">
-  <source src="./Omar%20Courtz.mp3" type="audio/mpeg">
-</audio>
-
 </body>
 </html>
-
 
